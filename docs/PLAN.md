@@ -46,7 +46,7 @@ The site is not a shop. It sells nothing, so it has no prices and no contact for
 
 ## Stages
 
-- [ ] 1. Photos: Adi photographs 10 to 20 originals and a few fan art pieces. For each, he notes the title, the year, the medium and the size.
+- [ ] 1. Photos: Adi photographs 10 to 20 originals and a few fan art pieces, following `docs/PHOTOS.md`.
 - [x] 2. Look: Looseleaf studied, three looks compared, look C chosen.
 - [x] 3. Design check: a Hallmark audit (2026-12-18) found six small faults, all fixed. Hallmark's checker reports no failures.
 - [x] 4. Build: Home, Work, a page per drawing, Fan art and About, in this repo. Grogu, Scrat and the puffin use Instagram screenshots as stand-ins. The other drawings show a "Picture to come" box.
@@ -57,17 +57,9 @@ The site is not a shop. It sells nothing, so it has no prices and no contact for
 
 ## Add a drawing
 
-Each drawing is one folder in `content/work/` (originals) or `content/fan-art/`.
+Follow `docs/PHOTOS.md`. It covers taking the photo, the notes to write down, and the script `tools/add-photos.ps1`. The script shrinks each photo, removes its hidden data and puts it in the right folder.
 
-1. Copy a folder that is already there, such as `content/work/hippo/`.
-2. Rename the copy with the drawing's name in lower case, with hyphens between the words, for example `content/work/fox-in-a-scarf/`.
-3. Shrink the photo to 1600 px on the longest side, put it in the folder and name it `image.jpg`.
-4. Open `index.md` in the folder and fill in the details at the top: `title`, `year`, `medium`, `size` and `alt`. Fan art also needs `character`, `source` and `owner`.
-5. Set `featured: true` to show the drawing on the home page. The first featured original by `weight` (lowest number first) is the big picture at the top.
-6. Run `hugo server` and open http://localhost:1313/ to check the page.
-7. Commit and push. The site updates on its own after about a minute.
-
-Hugo makes smaller copies of each photo, at most 1600 px on the longest side. The site never shows the full-size file.
+Each drawing is one folder in `content/work/` (originals) or `content/fan-art/`, holding `image.jpg` and `index.md`. In `index.md`, `featured: true` shows the drawing on the home page. The first featured original by `weight` (lowest number first) is the big picture at the top.
 
 ## The live site
 
