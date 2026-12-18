@@ -4,7 +4,19 @@
 
 A small website that shows nic_fox's pencil drawings and sends visitors to her Instagram. Adi builds and runs it. Claude sessions help with the files.
 
-Status: the site is built with stand-in pictures. It waits for photos of the drawings.
+Status (2026-12-18): the site is live at https://adioan.github.io/nic-fox-art/, hidden from search, with stand-in pictures. It waits for photos of the drawings.
+
+## Next steps
+
+Do these in order. Steps marked "Adi" need him. Claude can do the others in a session.
+
+1. Adi: photograph the drawings and write the notes, following `docs/PHOTOS.md`.
+2. Add the photos: run `tools/add-photos.ps1`, then fill in each new `index.md` from the notes. Real photos replace the Instagram screenshots of the puffin, Grogu and Scrat.
+3. Adi: choose which originals go on the home page. Set `featured: true` on those, and give the one for the big top picture the lowest `weight`.
+4. Remove the folders of drawings that still have no photo, so no "Picture to come" box is left.
+5. Check the site: open it on a phone and a laptop, and run Hallmark's checker (`_tools/skills/hallmark/scripts/sloplint.mjs` in Adi's vault) on a build. Fix what it finds.
+6. Adi: review the site with nic_fox. She chooses which drawings stay, her name on the site, and the About text. Then update the site to match.
+7. After she agrees: follow "Show the site in search" below. She may also want the link in her Instagram bio.
 
 ## How to use this plan
 
