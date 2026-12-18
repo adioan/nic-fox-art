@@ -28,11 +28,12 @@ The site is not a shop. It sells nothing, so it has no prices and no contact for
 | 2026-12-10 | The main action for visitors is to follow her on Instagram. | She shares new work there. |
 | 2026-12-18 | Look C, "Mix": warm paper, dark text, Kevin Sans for her name and headings only. No accent colour: the menu underline is the text colour, and her name has no line under it. | Her drawings are mostly grey, so a quiet page lets them lead. |
 | 2026-12-18 | Repo `adioan/nic-fox-art` on Adi's GitHub account. Address: adioan.github.io/nic-fox-art. | It can move to an account in her name later. |
-| 2026-12-18 | The repo stays private until she agrees to publish. | GitHub Pages needs a public repo on a free account, and a public repo shows her drawings. |
+| 2026-12-18 | The repo and the site are public, but the site is hidden from search until she agrees. | Adi wanted a link that is easy to open. GitHub Pages needs a public repo on a free account. |
 
 ## Rules for every session
 
-- Publish nothing until nic_fox agrees. Never make the repo public or start the publish workflow without Adi's word.
+- Keep the site hidden from search until nic_fox agrees: `hideFromSearch = true` in `hugo.toml`. Never set it to `false`, and never share the link, without Adi's word.
+- The repo is public, so anyone can download its files. Shrink every photo to 1600 px on the longest side before it goes in the repo. The site itself publishes only resized copies (the `cascade` setting in `hugo.toml`).
 - Her drawings belong to her. The MIT licence in `static/fonts/LICENSE-KevinSans.txt` covers only the Kevin Sans font. Keep the file beside the fonts, because the licence must travel with them, and never move it to the repo's root as `LICENSE`. The footer does not link to it (Adi, 2026-12-18).
 - No Instagram embed, because it loads Meta tracking and needs a cookie banner. Use a plain link.
 - No analytics, no cookies, no contact form, and no scripts or fonts loaded from other websites.
@@ -51,7 +52,7 @@ The site is not a shop. It sells nothing, so it has no prices and no contact for
 - [x] 4. Build: Home, Work, a page per drawing, Fan art and About, in this repo. Grogu, Scrat and the puffin use Instagram screenshots as stand-ins. The other drawings show a "Picture to come" box.
 - [x] 5. This plan in the repo.
 - [ ] 6. Review with nic_fox. She chooses which drawings stay, her name on the site and the About text.
-- [ ] 7. Publish, only after she agrees. Steps are in "Publish the site" below.
+- [x] 7. Publish: the site went live early, on 2026-12-18, hidden from search (Adi). After she agrees, follow "Show the site in search" below.
 - [ ] 8. Later, if she wants: her own GitHub account, her own domain, or Sveltia CMS so she can add drawings herself.
 
 ## Add a drawing
@@ -60,24 +61,25 @@ Each drawing is one folder in `content/work/` (originals) or `content/fan-art/`.
 
 1. Copy a folder that is already there, such as `content/work/hippo/`.
 2. Rename the copy with the drawing's name in lower case, with hyphens between the words, for example `content/work/fox-in-a-scarf/`.
-3. Put the photo in the folder and name it `image.jpg`.
+3. Shrink the photo to 1600 px on the longest side, put it in the folder and name it `image.jpg`.
 4. Open `index.md` in the folder and fill in the details at the top: `title`, `year`, `medium`, `size` and `alt`. Fan art also needs `character`, `source` and `owner`.
 5. Set `featured: true` to show the drawing on the home page. The first featured original by `weight` (lowest number first) is the big picture at the top.
 6. Run `hugo server` and open http://localhost:1313/ to check the page.
+7. Commit and push. The site updates on its own after about a minute.
 
 Hugo makes smaller copies of each photo, at most 1600 px on the longest side. The site never shows the full-size file.
 
-## Publish the site
+## The live site
 
-Do these steps only after nic_fox agrees.
+The site is at https://adioan.github.io/nic-fox-art/. Every push to `main` builds it and publishes it, in about a minute. To publish again without a change, click the **Actions** tab, then **Build and publish Hugo site**, then **Run workflow**.
 
-1. On GitHub, open the repo and click **Settings**.
-2. Under **Danger Zone**, click **Change visibility** and make the repo public.
-3. Click **Pages**. Under **Source**, select **GitHub Actions**.
-4. Click the **Actions** tab, then **Build and publish Hugo site**, then **Run workflow**.
-5. Wait about a minute, then open https://adioan.github.io/nic-fox-art/. You should see the home page with her drawing at the top.
+## Show the site in search
 
-After the first publish, each later change goes live only when you click **Run workflow** again. Every push still runs a build as a check.
+Do this only after nic_fox agrees.
+
+1. Open `hugo.toml` and change `hideFromSearch = true` to `hideFromSearch = false`.
+2. Commit and push.
+3. Wait about a minute, then open https://adioan.github.io/nic-fox-art/. The page looks the same. Search engines can now list it.
 
 ## Open questions
 

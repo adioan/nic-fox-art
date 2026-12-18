@@ -1,4 +1,4 @@
-# nic_fox art website. Plan: projects/nic-fox-website/nic-fox-art-website-plan.md in Adi's vault.
+# nic_fox art website. Plan: docs/PLAN.md.
 # baseURL is a stand-in. The GitHub workflow sets the real address when it publishes.
 baseURL = "https://example.org/"
 locale = "en-GB"
@@ -9,6 +9,7 @@ disableKinds = ["taxonomy", "term", "rss"]
   instagram = "https://www.instagram.com/_nic_fox_/"
   tagline = "Pencil drawings of animals, often in little hats."
   intro = "Graphite and coloured pencil on paper."
+  hideFromSearch = true   # true until nic_fox agrees. Then set to false and publish again.
 
 [imaging]
   [imaging.jpeg]
@@ -26,3 +27,8 @@ disableKinds = ["taxonomy", "term", "rss"]
   name = "About"
   pageRef = "/about"
   weight = 3
+
+# Publish only the resized copies of each photo, never the full-size image.jpg.
+[[cascade]]
+  [cascade.build]
+    publishResources = false

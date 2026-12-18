@@ -1,4 +1,6 @@
 ---
 title: "About"
+description: "About nic_fox, who draws animals in pencil."
+# nic_fox writes this page. Until then it says only that it is coming.
 ---
-[About text: she writes this after the reveal. A short bio, and a photo only if she wants one.]
+More about nic_fox soon. Her newest drawings are on Instagram.

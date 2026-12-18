@@ -1,0 +1,33 @@
+{{- /* Search, sharing and the tab icon. hideFromSearch in hugo.toml keeps the site out of search results until nic_fox agrees. */ -}}
+{{- if site.Params.hideFromSearch }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
+{{- $desc := .Description -}}
+{{- if not $desc -}}
+  {{- if and .IsPage .Params.medium -}}{{- $desc = printf "%s, %s, by %s." .Title (lower .Params.medium) site.Title -}}
+  {{- else -}}{{- $desc = site.Params.tagline -}}{{- end -}}
+{{- end }}
+<meta name="description" content="{{ $desc }}">
+{{- /* Preview card: the page's own drawing, else the home page's. Padded with white to 1200 x 630. */ -}}
+{{- $src := .Resources.GetMatch "image.*" -}}{{- $srcPage := . -}}
+{{- if not $src -}}
+  {{- $work := where site.RegularPages "Section" "work" -}}
+  {{- range (where $work.ByWeight "Params.featured" true) -}}{{- if and (not $src) (.Resources.GetMatch "image.*") -}}{{- $src = .Resources.GetMatch "image.*" -}}{{- $srcPage = . -}}{{- end -}}{{- end -}}
+{{- end }}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with $src }}
+{{- $fit := .Fit "1200x630" -}}
+{{- $w := sub 1200 $fit.Width -}}{{- $h := sub 630 $fit.Height -}}
+{{- $card := $fit.Filter (images.Padding (div $h 2) (sub $w (div $w 2)) (sub $h (div $h 2)) (div $w 2) "#ffffff") }}
+<meta property="og:image" content="{{ $card.Permalink }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ $srcPage.Params.alt | default "Pencil drawing by nic_fox" }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- end }}
+<link rel="icon" href="{{ "favicon-32.png" | relURL }}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
