@@ -2,7 +2,7 @@
    built: the project · redesign: polish */
 
 /* nic_fox site. Look C (plan decision 10): quiet warm paper, system font for text,
-   Kevin Sans only for her name and headings, sage as a thin line. */
+   Kevin Sans only for her name and headings. */
 
 @font-face { font-family: "Kevin Sans"; src: url("../fonts/KevinSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Kevin Sans"; src: url("../fonts/KevinSans-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
@@ -11,7 +11,6 @@
   --paper: #fbf9f4;
   --ink: #2f2c28;
   --pencil: #5f5b55;   /* captions and small print, 6:1 on paper */
-  --sage: #a8c8bb;     /* accent: thin lines only */
   --ink-strong: #1c1a17; /* link hover and press */
   --rule: #e2ddd2;
   --slot: #f1ede4;
@@ -34,10 +33,10 @@ img { display: block; max-width: 100%; height: auto; mix-blend-mode: multiply; }
 
 /* header */
 .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
-.name { font-family: var(--hand); font-size: 32px; font-weight: 700; line-height: 1.2; text-decoration: none; border-bottom: 4px solid var(--sage); }
+.name { font-family: var(--hand); font-size: 32px; font-weight: 700; line-height: 1.2; text-decoration: none; }
 .site-header ul { display: flex; flex-wrap: wrap; gap: 24px; margin: 0; padding: 0; list-style: none; font-size: 16px; }
 .site-header nav a { text-decoration: none; }
-.site-header nav a:hover, .site-header nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--sage); text-decoration-thickness: 3px; }
+.site-header nav a:hover, .site-header nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 3px; }
 
 /* headings */
 h1, h2 { font-family: var(--hand); font-weight: 700; line-height: 1.25; margin: 0; text-wrap: balance; }
@@ -88,7 +87,6 @@ main > .grid { padding-bottom: 72px; }
 /* footer */
 .site-footer { border-top: 1px solid var(--rule); padding: 20px 0 32px; color: var(--pencil); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .site-footer a { color: var(--pencil); }
-.footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
 
 @media (max-width: 600px) {
   .wrap { padding: 24px 20px 0; }

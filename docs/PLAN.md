@@ -26,14 +26,14 @@ The site is not a shop. It sells nothing, so it has no prices and no contact for
 | 2026-12-10 | Adi adds new drawings himself. No CMS (an editing app) for now. | Fewer parts to run. Sveltia CMS can come later. |
 | 2026-12-10 | The name on the site is nic_fox. | Her Instagram handle. She can change it. |
 | 2026-12-10 | The main action for visitors is to follow her on Instagram. | She shares new work there. |
-| 2026-12-18 | Look C, "Mix": warm paper, dark text, Kevin Sans for her name and headings only, sage as a thin line. | Her drawings are mostly grey, so a quiet page lets them lead. |
+| 2026-12-18 | Look C, "Mix": warm paper, dark text, Kevin Sans for her name and headings only. No accent colour: the menu underline is the text colour, and her name has no line under it. | Her drawings are mostly grey, so a quiet page lets them lead. |
 | 2026-12-18 | Repo `adioan/nic-fox-art` on Adi's GitHub account. Address: adioan.github.io/nic-fox-art. | It can move to an account in her name later. |
 | 2026-12-18 | The repo stays private until she agrees to publish. | GitHub Pages needs a public repo on a free account, and a public repo shows her drawings. |
 
 ## Rules for every session
 
 - Publish nothing until nic_fox agrees. Never make the repo public or start the publish workflow without Adi's word.
-- Her drawings belong to her. The MIT licence in `static/fonts/LICENSE-KevinSans.txt` covers only the Kevin Sans font. Keep it beside the fonts, and never move it to the repo's root as `LICENSE`.
+- Her drawings belong to her. The MIT licence in `static/fonts/LICENSE-KevinSans.txt` covers only the Kevin Sans font. Keep the file beside the fonts, because the licence must travel with them, and never move it to the repo's root as `LICENSE`. The footer does not link to it (Adi, 2026-12-18).
 - No Instagram embed, because it loads Meta tracking and needs a cookie banner. Use a plain link.
 - No analytics, no cookies, no contact form, and no scripts or fonts loaded from other websites.
 - Styles go in `static/css/site.css`. Every colour comes from the list at its top (`:root`). Spacing uses steps of 4 px.
