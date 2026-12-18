@@ -1,0 +1,28 @@
+# nic_fox art website. Plan: projects/nic-fox-website/nic-fox-art-website-plan.md in Adi's vault.
+# baseURL is a stand-in. The GitHub workflow sets the real address when it publishes.
+baseURL = "https://example.org/"
+locale = "en-GB"
+title = "nic_fox"
+disableKinds = ["taxonomy", "term", "rss"]
+
+[params]
+  instagram = "https://www.instagram.com/_nic_fox_/"
+  tagline = "Pencil drawings of animals, often in little hats."
+  intro = "Graphite and coloured pencil on paper."
+
+[imaging]
+  [imaging.jpeg]
+    quality = 85
+
+[[menus.main]]
+  name = "Work"
+  pageRef = "/work"
+  weight = 1
+[[menus.main]]
+  name = "Fan art"
+  pageRef = "/fan-art"
+  weight = 2
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 3

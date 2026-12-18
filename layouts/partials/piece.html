@@ -1,0 +1,16 @@
+<article class="piece-page">
+<figure class="piece-pic">{{ partial "picture.html" (dict "page" . "size" "1600x1600" "eager" true) }}</figure>
+<div class="piece-text">
+<h1>{{ .Title }}</h1>
+{{- if eq .Section "fan-art" }}
+<p class="credit">Fan art{{ with .Params.character }}: {{ . }}{{ end }}{{ with .Params.source }}, from {{ . }}{{ end }}{{ with .Params.owner }} ({{ . }}){{ end }}.</p>
+{{- end }}
+<dl class="facts">
+{{ with .Params.year }}<dt>Year</dt><dd>{{ . }}</dd>{{ end }}
+{{ with .Params.medium }}<dt>Medium</dt><dd>{{ . }}</dd>{{ end }}
+{{ with .Params.size }}<dt>Size</dt><dd>{{ . }}</dd>{{ end }}
+</dl>
+{{ .Content }}
+<p class="small"><a href="{{ .Parent.RelPermalink }}">Back to {{ .Parent.Title }}</a></p>
+</div>
+</article>

@@ -1,0 +1,40 @@
+{{ define "main" }}
+{{- $work := (where site.RegularPages "Section" "work").ByWeight -}}
+{{- $fan := (where site.RegularPages "Section" "fan-art").ByWeight -}}
+{{- $featured := where $work "Params.featured" true -}}
+{{- $hero := "" -}}
+{{- with first 1 (cond (gt (len $featured) 0) $featured $work) }}{{ $hero = index . 0 }}{{ end -}}
+
+<section class="hero">
+{{- with $hero }}
+<figure class="hero-pic">
+<a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "picture.html" (dict "page" . "size" "1200x1200" "eager" true) }}</a>
+</figure>
+{{- end }}
+<div class="hero-text">
+<h1>{{ site.Params.tagline }}</h1>
+<p class="lead">{{ site.Params.intro }}</p>
+{{- with $hero }}
+<p class="small">Above: <a href="{{ .RelPermalink }}">{{ .Title }}</a> {{ partial "meta-short.html" . }}</p>
+{{- end }}
+<a class="button" href="{{ site.Params.instagram }}">Follow on Instagram</a>
+</div>
+</section>
+
+{{- $more := first 6 (complement (slice $hero) $featured) }}
+{{- with $more }}
+<section aria-labelledby="more">
+<h2 id="more">More work</h2>
+<p class="small"><a href="{{ "work/" | relURL }}">See all work</a></p>
+<div class="grid">{{ range . }}{{ partial "card.html" . }}{{ end }}</div>
+</section>
+{{- end }}
+
+{{- with first 3 (where $fan "Params.featured" true) }}
+<section aria-labelledby="fan">
+<h2 id="fan">Fan art</h2>
+<p class="small">Characters from films and shows, drawn for fun. <a href="{{ "fan-art/" | relURL }}">See all fan art</a></p>
+<div class="grid">{{ range . }}{{ partial "card.html" . }}{{ end }}</div>
+</section>
+{{- end }}
+{{ end }}

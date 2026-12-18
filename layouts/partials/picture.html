@@ -1,0 +1,11 @@
+{{- /* Shows a piece's picture, or an empty slot until one is added.
+   Call: partial "picture.html" (dict "page" . "size" "800x800" "eager" false)
+   The picture is any file named image.jpg (or .jpeg, .png, .webp) in the piece's folder. */ -}}
+{{- $p := .page -}}
+{{- $img := $p.Resources.GetMatch "image.*" -}}
+{{- if $img -}}
+{{- $r := $img.Fit .size -}}
+<img src="{{ $r.RelPermalink }}" width="{{ $r.Width }}" height="{{ $r.Height }}" alt="{{ $p.Params.alt | default $p.Title }}"{{ if not .eager }} loading="lazy"{{ end }} decoding="async">
+{{- else -}}
+<div class="slot" role="img" aria-label="Picture of {{ $p.Title }} to come"><span>Picture to come</span></div>
+{{- end -}}

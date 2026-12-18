@@ -1,0 +1,4 @@
+<figure class="piece">
+<a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "picture.html" (dict "page" . "size" "800x800") }}</a>
+<figcaption><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="meta">{{ partial "meta-short.html" . }}</span></figcaption>
+</figure>
