@@ -1,5 +1,5 @@
 {{- if eq .Section "fan-art" -}}
-· {{ with .Params.source }}{{ . }}{{ end }}{{ with .Params.owner }} ({{ . }}){{ end }}
+{{ with .Params.source }}{{ . }}{{ end }}{{ with .Params.owner }} ({{ . }}){{ end }}
 {{- else -}}
-{{ with .Params.medium }}· {{ . }}{{ end }}
+{{ with .Params.medium }}{{ . }}{{ end }}
 {{- end -}}

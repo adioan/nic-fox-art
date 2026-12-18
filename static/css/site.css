@@ -1,3 +1,6 @@
+/* Hallmark · check stamp · genre: playful · v2.0.0
+   built: the project · redesign: polish */
+
 /* nic_fox site. Look C (plan decision 10): quiet warm paper, system font for text,
    Kevin Sans only for her name and headings, sage as a thin line. */
 
@@ -9,17 +12,19 @@
   --ink: #2f2c28;
   --pencil: #5f5b55;   /* captions and small print, 6:1 on paper */
   --sage: #a8c8bb;     /* accent: thin lines only */
+  --ink-strong: #1c1a17; /* link hover and press */
   --rule: #e2ddd2;
   --slot: #f1ede4;
+  --slot-edge: #cfc8ba;
   --hand: "Kevin Sans", "Segoe Print", cursive;
   --text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 * { box-sizing: border-box; }
-html { background: var(--paper); }
-body { margin: 0; color: var(--ink); font-family: var(--text); font-size: 17px; line-height: 1.6; }
+html { background: var(--paper); overflow-x: clip; }
+body { margin: 0; overflow-x: clip; color: var(--ink); font-family: var(--text); font-size: 17px; line-height: 1.6; }
 a { color: var(--ink); text-underline-offset: 3px; }
-a:hover { color: #000; }
+a:hover, a:active { color: var(--ink-strong); }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 img { display: block; max-width: 100%; height: auto; mix-blend-mode: multiply; } /* the photo's paper blends into the page */
 
@@ -30,24 +35,25 @@ img { display: block; max-width: 100%; height: auto; mix-blend-mode: multiply; }
 /* header */
 .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
 .name { font-family: var(--hand); font-size: 32px; font-weight: 700; line-height: 1.2; text-decoration: none; border-bottom: 4px solid var(--sage); }
-.site-header ul { display: flex; flex-wrap: wrap; gap: 26px; margin: 0; padding: 0; list-style: none; font-size: 16px; }
+.site-header ul { display: flex; flex-wrap: wrap; gap: 24px; margin: 0; padding: 0; list-style: none; font-size: 16px; }
 .site-header nav a { text-decoration: none; }
 .site-header nav a:hover, .site-header nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--sage); text-decoration-thickness: 3px; }
 
 /* headings */
-h1, h2 { font-family: var(--hand); font-weight: 700; line-height: 1.25; margin: 0; }
+h1, h2 { font-family: var(--hand); font-weight: 700; line-height: 1.25; margin: 0; text-wrap: balance; }
 h1 { font-size: 40px; }
 h2 { font-size: 28px; margin-bottom: 8px; }
-.lead { color: var(--pencil); margin: 18px 0 0; }
+.lead { color: var(--pencil); margin: 16px 0 0; }
 .small { color: var(--pencil); font-size: 15px; margin: 0 0 32px; }
 
 /* home */
 .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 56px; padding: 56px 0 72px; }
 .hero-pic { flex: 1 1 460px; max-width: 600px; margin: 0; min-width: 0; }
 .hero-text { flex: 1 1 300px; min-width: 0; }
-.hero-text .small { margin: 26px 0 0; }
-.button { display: inline-block; margin-top: 32px; padding: 13px 24px; border: 2px solid var(--ink); border-radius: 8px; text-decoration: none; font-weight: 600; }
+.hero-text .small { margin: 24px 0 0; }
+.button { display: inline-block; margin-top: 32px; padding: 12px 24px; border: 2px solid var(--ink); border-radius: 8px; text-decoration: none; font-weight: 600; }
 .button:hover { background: var(--ink); color: var(--paper); }
+.button:active { background: var(--ink-strong); border-color: var(--ink-strong); color: var(--paper); }
 main > section { padding-bottom: 72px; }
 
 /* grids */
@@ -60,10 +66,11 @@ main > .grid { padding-bottom: 72px; }
 .piece figcaption { margin-top: 12px; font-size: 15px; }
 .piece figcaption a { text-decoration: none; }
 .piece figcaption a:hover { text-decoration: underline; }
+.piece figcaption .meta { display: block; }
 .meta { color: var(--pencil); }
 
 /* empty picture slot, until a photo is added */
-.slot { aspect-ratio: 4 / 5; display: grid; place-items: center; background: var(--slot); border: 2px dashed #cfc8ba; border-radius: 4px; }
+.slot { aspect-ratio: 4 / 5; display: grid; place-items: center; background: var(--slot); border: 2px dashed var(--slot-edge); border-radius: 4px; }
 .slot span { font-family: var(--hand); font-size: 20px; color: var(--pencil); }
 
 /* piece page */
@@ -81,6 +88,7 @@ main > .grid { padding-bottom: 72px; }
 /* footer */
 .site-footer { border-top: 1px solid var(--rule); padding: 20px 0 32px; color: var(--pencil); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .site-footer a { color: var(--pencil); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
 
 @media (max-width: 600px) {
   .wrap { padding: 24px 20px 0; }

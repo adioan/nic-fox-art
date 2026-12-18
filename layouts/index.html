@@ -15,7 +15,7 @@
 <h1>{{ site.Params.tagline }}</h1>
 <p class="lead">{{ site.Params.intro }}</p>
 {{- with $hero }}
-<p class="small">Above: <a href="{{ .RelPermalink }}">{{ .Title }}</a> {{ partial "meta-short.html" . }}</p>
+<p class="small">Above: <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.medium }}, {{ lower . }}{{ end }}.</p>
 {{- end }}
 <a class="button" href="{{ site.Params.instagram }}">Follow on Instagram</a>
 </div>
