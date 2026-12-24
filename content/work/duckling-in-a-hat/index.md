@@ -8,4 +8,5 @@ size: ""
 alt: "Pencil drawing of a duckling wearing a hat"
 featured: false
 weight: 30
+draft: true   # off the site until there is a photo. Then delete this line.
 ---

@@ -27,7 +27,7 @@ This guide takes one drawing from paper to the live site. Each drawing takes abo
 
 ## Name it and take notes
 
-Name each photo after its drawing, for example `fox in a scarf.jpg`. The script uses the name for the drawing's folder and title. To add a photo to a drawing already on the site, use its folder name: `hippo.jpg`, `duckling-in-a-hat.jpg`, `puffin-with-a-backpack.jpg`, `dug-and-russell.jpg`, `grogu.jpg` or `scrat.jpg`.
+Name each photo after its drawing, for example `fox in a scarf.jpg`. The script uses the name for the drawing's folder and title. To add a photo to a drawing already on the site, use its folder name: `hippo.jpg`, `duckling-in-a-hat.jpg`, `puffin-with-a-backpack.jpg`, `dug-and-russell.jpg`, `grogu.jpg` or `scrat.jpg`. The hippo, the duckling, and Dug and Russell are hidden until they have a photo. After you add one, delete the `draft: true` line in its `index.md`.
 
 For each drawing, write down:
 
