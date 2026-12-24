@@ -6,6 +6,6 @@ year: ""
 medium: "Graphite on paper"
 size: ""
 alt: "Pencil drawing of a hippo"
-featured: true
-weight: 3
+featured: false
+weight: 30
 ---

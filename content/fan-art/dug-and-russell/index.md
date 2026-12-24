@@ -9,6 +9,6 @@ year: ""
 medium: "Graphite on paper"
 size: ""
 alt: "Pencil drawing of Dug the dog and Russell"
-featured: true
-weight: 3
+featured: false
+weight: 30
 ---

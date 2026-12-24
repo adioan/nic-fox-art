@@ -4,6 +4,6 @@ year: ""
 medium: "Coloured pencil on brown card"
 size: ""
 alt: "Round robin with a red breast, standing in falling snow"
-featured: false
-weight: 20
+featured: true
+weight: 4
 ---

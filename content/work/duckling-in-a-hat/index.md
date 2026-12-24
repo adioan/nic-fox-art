@@ -6,6 +6,6 @@ year: ""
 medium: "Graphite on paper"
 size: ""
 alt: "Pencil drawing of a duckling wearing a hat"
-featured: true
-weight: 2
+featured: false
+weight: 30
 ---
